@@ -1,0 +1,20 @@
+version: 1.0
+name: teoria_0
+metadata:
+  template: teoria_0@1.0.0
+  description: teoria_0 - Backend API deployment to Azure
+
+services:
+  backend:
+    project: ./backend
+    language: js
+    host: containerapp
+
+infra:
+  path: ./infra
+  module: main
+
+variables:
+  AZURE_LOCATION: eastus
+  AZURE_CONTAINER_REGISTRY_ENDPOINT: ${AZURE_CONTAINER_REGISTRY_ENDPOINT}
+  AZURE_CONTAINER_APP_URI: ${AZURE_CONTAINER_APP_URI}
